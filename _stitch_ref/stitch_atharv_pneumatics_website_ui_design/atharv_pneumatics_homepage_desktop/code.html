@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Atharv Pneumatics — Industrial Pneumatic & Hydro-Pneumatic Solutions</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..900&family=Manrope:wght@100..900&display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed": "#111c2e",
+            "on-primary-fixed-variant": "#0039b5",
+            "secondary-fixed": "#d8e3fc",
+            "accent-signal": "#E53935",
+            "surface-container-highest": "#d3e4fe",
+            "surface-container-high": "#dce9ff",
+            "surface-container": "#e5eeff",
+            "on-secondary-container": "#586378",
+            "inverse-primary": "#b7c4ff",
+            "on-error-container": "#93000a",
+            "tertiary-fixed": "#ffdad6",
+            "surface-variant": "#d3e4fe",
+            "secondary": "#545f74",
+            "inverse-on-surface": "#eaf1ff",
+            "on-tertiary-container": "#ffc7c1",
+            "border-subtle": "#E2E8F0",
+            "error": "#ba1a1a",
+            "background": "#f8f9ff",
+            "on-secondary-fixed-variant": "#3d475b",
+            "text-primary": "#111827",
+            "on-tertiary-fixed": "#410002",
+            "surface-dark": "#0B1628",
+            "text-inverse": "#F8FAFC",
+            "on-tertiary-fixed-variant": "#93000d",
+            "surface-dark-secondary": "#10243F",
+            "on-surface": "#0b1c30",
+            "surface-dim": "#cbdbf5",
+            "on-tertiary": "#ffffff",
+            "tertiary-container": "#b7131a",
+            "secondary-fixed-dim": "#bcc7df",
+            "primary-container": "#1d4ed8",
+            "surface-container-low": "#eff4ff",
+            "on-secondary": "#ffffff",
+            "surface-bright": "#f8f9ff",
+            "primary-fixed-dim": "#b7c4ff",
+            "primary-fixed": "#dce1ff",
+            "tertiary-fixed-dim": "#ffb4ac",
+            "outline-variant": "#c4c5d7",
+            "tertiary": "#8e000c",
+            "on-background": "#0b1c30",
+            "text-muted": "#64748B",
+            "surface-tint": "#2151da",
+            "border-dark": "#1E3A5F",
+            "on-surface-variant": "#434655",
+            "error-container": "#ffdad6",
+            "on-error": "#ffffff",
+            "primary": "#0037b0",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#cad3ff",
+            "secondary-container": "#d5e0f9",
+            "on-primary-fixed": "#001551",
+            "inverse-surface": "#213145",
+            "surface-white": "#FFFFFF",
+            "surface-container-lowest": "#ffffff",
+            "surface-light": "#F7F9FC",
+            "surface": "#f8f9ff",
+            "outline": "#747686"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "margin": "3rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "margin-mobile": "1.25rem",
+            "gutter-mobile": "1rem"
+          },
+          "fontFamily": {
+            "label-mono-sm": ["JetBrains Mono"],
+            "body-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-xl": ["Manrope"],
+            "headline-lg-mobile": ["Manrope"],
+            "body-md": ["Inter"],
+            "headline-xl-mobile": ["Manrope"],
+            "headline-lg": ["Manrope"],
+            "headline-md": ["Manrope"],
+            "label-mono-lg": ["JetBrains Mono"],
+            "headline-sm": ["Manrope"]
+          },
+          "fontSize": {
+            "label-mono-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-xl-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-mono-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .blueprint-grid {
+      background-size: 32px 32px;
+      background-image: 
+        linear-gradient(to right, rgba(226, 232, 240, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 240, 0.08) 1px, transparent 1px);
+    }
+    .blueprint-grid-light {
+      background-size: 24px 24px;
+      background-image: 
+        linear-gradient(to right, rgba(30, 58, 95, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 58, 95, 0.06) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="bg-surface-white text-text-primary font-body-md antialiased selection:bg-primary-container selection:text-surface-white">
+<!-- 1. GLOBAL HEADER (Shared Components JSON execution) -->
+<header class="bg-surface-white docked full-width top-0 sticky z-50 border-b border-border-subtle shadow-sm">
+<div class="flex justify-between items-center w-full px-space-lg md:px-margin max-w-7xl mx-auto h-20">
+<!-- Brand Logo Cluster -->
+<div class="flex items-center space-x-3">
+<img alt="Atharv Pneumatics Industrial Logo" class="h-10 w-10 object-contain rounded-lg" src="https://lh3.googleusercontent.com/aida/AEtjO1VD04C-nGsSVb1HR0Ic91rUfSEy4IBIUc7KASOPB5Qy02F18SbGuTcJNURPZIG8zF8jUg-Pj5SznUhX_N3N3IXZvgBE6pJsXp3Gq6_p8BWp2xFrV5e9pVKL-DEWJGy8pZItZGP-qmfmwlVj8mO8ZkfeSs52twpIpVbp9CHsAcYGtV7vpH5F1uSwMwO-3e45pib5WJIcBn90sjHtvjIYb_I47NxSVkgowlhRPHb15yjH"/>
+<div class="flex flex-col">
+<span class="text-headline-sm font-headline-sm font-extrabold text-surface-dark tracking-tight uppercase leading-none">Atharv Pneumatics</span>
+<span class="text-label-mono-sm font-label-mono-sm text-text-muted mt-0.5">INDUSTRIAL AUTOMATION PUNE</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="hidden md:flex items-center space-x-8">
+<!-- Active Nav: Home -->
+<a class="text-primary font-bold border-b-2 border-primary pb-1 transition-colors" href="#home">Home</a>
+<a class="text-text-primary font-body-md hover:text-primary transition-colors" href="#about">About</a>
+<div class="relative group cursor-pointer flex items-center space-x-1">
+<a class="text-text-primary font-body-md hover:text-primary transition-colors" href="#products">Products</a>
+<span class="material-symbols-outlined text-[16px] text-text-muted group-hover:text-primary transition-colors">expand_more</span>
+</div>
+<a class="text-text-primary font-body-md hover:text-primary transition-colors" href="#contact">Contact</a>
+</nav>
+<!-- Right Action Cluster -->
+<div class="flex items-center space-x-4">
+<!-- Direct Phone Shortcut -->
+<a class="hidden lg:flex items-center space-x-2 text-text-primary hover:text-primary transition-colors py-1 px-2 rounded-lg border border-border-subtle" href="tel:+912048001200">
+<span class="material-symbols-outlined text-[18px] text-primary">call</span>
+<div class="flex flex-col text-left">
+<span class="text-label-mono-sm font-label-mono-sm text-text-muted">DIRECT SPEC DESK</span>
+<span class="font-label-mono-sm text-label-mono-sm font-bold text-surface-dark tracking-tight">+91 (0) 20 4800 1200</span>
+</div>
+</a>
+<!-- Search Icon Trigger -->
+<button class="p-2 text-text-muted hover:text-primary hover:bg-surface-light rounded-lg transition-colors" title="Search Technical Catalog">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</button>
+<!-- Trailing Primary Action (Signal Red Button) -->
+<a class="inline-flex items-center justify-center bg-accent-signal hover:bg-tertiary-container text-surface-white font-label-mono-sm text-label-mono-sm tracking-wider uppercase px-5 py-2.5 rounded-lg transition-all duration-150 active:scale-95 shadow-sm" href="#contact">
+          Request a Quote
+        </a>
+</div>
+</div>
+</header>
+<main>
+<!-- 2. HERO SECTION (Dark Navy #0B1628) -->
+<section class="relative bg-surface-dark text-text-inverse overflow-hidden blueprint-grid border-b border-border-dark" id="home">
+<!-- Ambient technical glowing mesh accents -->
+<div class="absolute -top-32 -left-32 w-96 h-96 bg-primary opacity-20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute right-0 bottom-0 w-[500px] h-[500px] bg-surface-dark-secondary opacity-60 rounded-full blur-3xl pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-space-lg md:px-margin pt-16 pb-20 lg:pt-24 lg:pb-24 relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Hero Left Column -->
+<div class="lg:col-span-7 flex flex-col space-y-6">
+<div class="inline-flex items-center space-x-2 bg-surface-dark-secondary border border-border-dark px-3 py-1.5 rounded-lg w-max">
+<span class="w-1.5 h-1.5 bg-accent-signal"></span>
+<span class="font-label-mono-sm text-label-mono-sm text-primary-fixed uppercase tracking-wider">PRECISION PNEUMATIC ENGINEERING</span>
+<span class="text-text-muted">|</span>
+<span class="font-label-mono-sm text-label-mono-sm text-text-muted">ISO 9001:2015 CERTIFIED</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-surface-white tracking-tight leading-tight">
+              Reliable Pneumatic Solutions Built for Industry.
+            </h1>
+<p class="font-body-lg text-body-lg text-text-muted max-w-xl">
+              Precision-engineered pneumatic and hydro-pneumatic solutions for industrial automation, machinery and demanding production environments. Designed, machined, and calibrated in Pune, India.
+            </p>
+<div class="flex flex-wrap items-center gap-4 pt-2">
+<a class="inline-flex items-center space-x-2 bg-primary-container hover:bg-primary text-surface-white font-label-mono-sm text-label-mono-sm uppercase tracking-wider px-6 py-3.5 rounded-lg transition-colors border border-primary" href="#products">
+<span>Explore Products</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+<a class="inline-flex items-center space-x-2 bg-accent-signal hover:bg-tertiary-container text-surface-white font-label-mono-sm text-label-mono-sm uppercase tracking-wider px-6 py-3.5 rounded-lg transition-colors" href="#contact">
+<span>Request a Quote</span>
+<span class="material-symbols-outlined text-[18px]">request_quote</span>
+</a>
+<div class="flex items-center space-x-2 pl-2 text-text-muted font-label-mono-sm text-label-mono-sm">
+<span class="material-symbols-outlined text-primary-fixed text-[18px]">verified</span>
+<span>Direct Factory Dispatch</span>
+</div>
+</div>
+<!-- CAD & Technical Trust Badges -->
+<div class="pt-6 border-t border-border-dark grid grid-cols-3 gap-4 max-w-lg">
+<div>
+<p class="font-label-mono-sm text-label-mono-sm text-text-muted">TESTED TOLERANCE</p>
+<p class="font-headline-sm text-headline-sm font-bold text-surface-white mt-0.5">±0.005 mm</p>
+</div>
+<div>
+<p class="font-label-mono-sm text-label-mono-sm text-text-muted">PRESSURE RATING</p>
+<p class="font-headline-sm text-headline-sm font-bold text-surface-white mt-0.5">Up to 60 Bar</p>
+</div>
+<div>
+<p class="font-label-mono-sm text-label-mono-sm text-text-muted">CYCLE ENDURANCE</p>
+<p class="font-headline-sm text-headline-sm font-bold text-surface-white mt-0.5">10M+ Cycles</p>
+</div>
+</div>
+</div>
+<!-- Hero Right Column: Industrial Visual Enclosure -->
+<div class="lg:col-span-5 relative">
+<div class="relative bg-surface-dark-secondary p-2 rounded-lg border border-border-dark shadow-2xl">
+<!-- Header Calibration bar -->
+<div class="flex items-center justify-between px-3 py-2 bg-surface-dark border-b border-border-dark text-text-muted font-label-mono-sm text-label-mono-sm mb-2">
+<div class="flex items-center space-x-2">
+<span class="w-2 h-2 bg-accent-signal"></span>
+<span class="text-surface-white">SCHEMATIC ID: AP-ISO-15552</span>
+</div>
+<span>CAD VIEWPORT: LIVE</span>
+</div>
+<!-- Visual CAD Asset Render -->
+<div class="relative overflow-hidden rounded-lg bg-surface-dark aspect-[4/3]">
+<img class="w-full h-full object-cover opacity-90 hover:scale-105 transition-transform duration-500" data-alt="Close-up technical studio photograph of heavy-duty industrial pneumatic double-acting cylinders and precision-milled aluminum manifolds mounted on an automated test bench. High-contrast mechanical lighting highlights clean metallic edges, chrome piston rods, and high-pressure hose fittings. The setting is clean, sterile, and clinical with subtle blue LED accent reflections." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIdhPnJarTSFKdKZXUTwhgVR4Z74imNmuZCYeKmEM74i918us8AODhUuL9PBgdffwV4cMia6UcgvNsRabCZPzLSIIFRlmQmMNrU0I0Z7uZaeQyCblozIDncUn02_6zTBUT1emly9brMklt86mgbEGjza_HkQxIie1hJ5cZT6R9WMLgXQCl4_bPiHUOErH4yek47VYO49l_FDXa-lSHDcUwHrYWgEi_uo9j3CQUX1uI"/>
+<!-- Schematic Overlays -->
+<div class="absolute top-4 left-4 bg-surface-dark/90 backdrop-blur-sm border border-border-dark px-2.5 py-1.5 rounded-lg">
+<p class="text-label-mono-sm font-label-mono-sm text-primary-fixed">BORE: 32mm – 320mm</p>
+<p class="text-label-mono-sm font-label-mono-sm text-text-muted">SEALS: VITON / PU HIGH TEMP</p>
+</div>
+<div class="absolute bottom-4 right-4 bg-surface-dark/90 backdrop-blur-sm border border-border-dark px-2.5 py-1.5 rounded-lg text-right">
+<p class="text-label-mono-sm font-label-mono-sm text-surface-white">HYDRO-PNEUMATIC INTENSIFIER</p>
+<p class="text-label-mono-sm font-label-mono-sm text-accent-signal font-bold">FLOW CAPACITY: 2800 LPM</p>
+</div>
+</div>
+<!-- Sub-data telemetry -->
+<div class="grid grid-cols-2 gap-2 mt-2 font-label-mono-sm text-label-mono-sm">
+<div class="bg-surface-dark p-2 border border-border-dark">
+<span class="text-text-muted">CYCLE SPEED:</span> <span class="text-surface-white">0.05 - 1.2 m/s</span>
+</div>
+<div class="bg-surface-dark p-2 border border-border-dark">
+<span class="text-text-muted">PORTS:</span> <span class="text-surface-white">G1/8" to G1" BSP/NPT</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Technical Spec Strip across Bottom of Hero -->
+<div class="w-full bg-surface-dark-secondary border-t border-border-dark py-4">
+<div class="max-w-7xl mx-auto px-space-lg md:px-margin flex flex-wrap justify-between items-center text-label-mono-sm font-label-mono-sm text-text-muted gap-4">
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-primary-fixed text-[16px]">precision_manufacturing</span>
+<span class="text-text-inverse">ENGINEERED FOR INDUSTRY</span>
+</div>
+<span class="hidden md:inline text-border-dark">|</span>
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-primary-fixed text-[16px]">tune</span>
+<span class="text-text-inverse">PRECISION COMPONENTS</span>
+</div>
+<span class="hidden md:inline text-border-dark">|</span>
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-primary-fixed text-[16px]">build</span>
+<span class="text-text-inverse">CUSTOM SOLUTIONS</span>
+</div>
+<span class="hidden md:inline text-border-dark">|</span>
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-primary-fixed text-[16px]">support_agent</span>
+<span class="text-text-inverse">TECHNICAL SUPPORT</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. PRODUCT CATEGORIES GRID (Light #F7F9FC) -->
+<section class="bg-surface-light py-20 border-b border-border-subtle blueprint-grid-light" id="products">
+<div class="max-w-7xl mx-auto px-space-lg md:px-margin">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+<div>
+<div class="inline-flex items-center space-x-2 mb-2">
+<span class="w-2 h-2 bg-primary"></span>
+<span class="font-label-mono-sm text-label-mono-sm text-primary uppercase">Standard & Custom Catalogs</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-surface-dark tracking-tight">Engineered Components. Reliable Performance.</h2>
+<p class="font-body-md text-body-md text-text-muted mt-2">Explore our range of pneumatic and industrial automation solutions built for severe duty cycle environments.</p>
+</div>
+<div class="mt-4 md:mt-0 font-label-mono-sm text-label-mono-sm text-text-muted">
+<span>SHOWING 08 SPECIALIZED DISCIPLINES</span>
+</div>
+</div>
+<!-- 4-Column Grid: 8 Modules -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Card 01 -->
+<div class="bg-surface-white border border-border-subtle p-5 rounded-lg flex flex-col justify-between hover:border-primary-container transition-all group">
+<div>
+<div class="flex justify-between items-start mb-3">
+<span class="font-label-mono-sm text-label-mono-sm text-primary font-bold">CATALOG // 01</span>
+<span class="text-label-mono-sm font-label-mono-sm bg-surface-light px-2 py-0.5 border border-border-subtle text-text-muted">ISO STANDARD</span>
+</div>
+<div class="w-full h-36 bg-surface-light mb-4 rounded overflow-hidden border border-border-subtle flex items-center justify-center relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Industrial studio product shot of a metallic pneumatic cylinder conforming to ISO standard 15552, with polished aluminum profile tube, stainless steel piston rod, and black anodized end caps over a clean mechanical blueprint surface under bright neutral workshop light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtrHBK3BgCQF3jLn7B0XgQABsv7V1D6d6w4yP2ZEqt3vsiRMr_SgzRke4J_NDFUzJHvPXlu9zUTgAt4AcAPGHSwW_FwOfuhGNOaIrFmlX343_piHHmymvdTrwPjFsUY6XAceTeHTT-9JhQrFgPB93PrmNRiv37lGlE0EGIal_c0_ItlHjhl8q1iTsK5gXz-LVrYyZzyqQrWH7CWcmzYq1p4XLLtEVo0lu9ahOwyeNF"/>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-surface-dark group-hover:text-primary transition-colors">Pneumatic Cylinders</h3>
+<p class="font-body-sm text-body-sm text-text-muted mt-2">ISO 15552, ISO 6432 micro cylinders, compact tie-rod cylinders, and guided rod units.</p>
+</div>
+<a class="inline-flex items-center space-x-1 font-label-mono-sm text-label-mono-sm text-primary group-hover:text-primary-container mt-4 pt-3 border-t border-border-subtle" href="#contact">
+<span>Explore Products</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+<!-- Card 02 -->
+<div class="bg-surface-white border border-border-subtle p-5 rounded-lg flex flex-col justify-between hover:border-primary-container transition-all group">
+<div>
+<div class="flex justify-between items-start mb-3">
+<span class="font-label-mono-sm text-label-mono-sm text-primary font-bold">CATALOG // 02</span>
+<span class="text-label-mono-sm font-label-mono-sm bg-surface-light px-2 py-0.5 border border-border-subtle text-text-muted">MANIFOLD READY</span>
+</div>
+<div class="w-full h-36 bg-surface-light mb-4 rounded overflow-hidden border border-border-subtle flex items-center justify-center relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Close up photograph of a multi-station pneumatic solenoid valve manifold block with black coils, pilot override switches, and blue polyurethane air lines under crisp industrial factory lighting on a technical assembly bench." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLrqdcnV-pvu8NSVcgfKBN0y_7pc_zH0y4tvMSaQ3ec2r_vMcTkzUdFZngaS9cycaPGxLYDwqcP9dqMFQOoGTPX2bkJGPH2iXiFB8Nr6xmor7ryC5vb5TGz99e0nmMrhGF3LHS3qCKXBZRmJKz8wFsYfOvrqZURnNLs2w8XrF-bV0oxGeStj9k1iJ3OmcMNrIrxuEO7rR1bEereg_i1EXPLzHXVfOK5z3m4gR1_e3b"/>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-surface-dark group-hover:text-primary transition-colors">Pneumatic Valves</h3>
+<p class="font-body-sm text-body-sm text-text-muted mt-2">5/2, 5/3, 3/2 solenoid valves, pilot-operated directionals, mechanical levers, and sub-base manifolds.</p>
+</div>
+<a class="inline-flex items-center space-x-1 font-label-mono-sm text-label-mono-sm text-primary group-hover:text-primary-container mt-4 pt-3 border-t border-border-subtle" href="#contact">
+<span>Explore Products</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+<!-- Card 03 -->
+<div class="bg-surface-white border border-border-subtle p-5 rounded-lg flex flex-col justify-between hover:border-primary-container transition-all group">
+<div>
+<div class="flex justify-between items-start mb-3">
+<span class="font-label-mono-sm text-label-mono-sm text-primary font-bold">CATALOG // 03</span>
+<span class="text-label-mono-sm font-label-mono-sm bg-surface-light px-2 py-0.5 border border-border-subtle text-text-muted">AIR QUALITY</span>
+</div>
+<div class="w-full h-36 bg-surface-light mb-4 rounded overflow-hidden border border-border-subtle flex items-center justify-center relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Modular industrial FRL unit comprising air filter, precision pressure regulator with round gauge, and micro-mist lubricator with transparent polycarbonate bowls and metal bowl guards in a sterile engineering lab setup." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChixFmwrWWNK4Kn-gmslanEyZNWs_0kS_msPUs3jkp-DqjcPT_EQf9rbs8nf9MRl4zIFOGi5OpgyuLRHxK9bDRZ1WMW3WOKyrHXngaWfsx1LOWB7UZV0niF66wxmIavmhq_c4Xo0pT0rwIdqeGR_Zu76CFQbvFGfRwL4mlb2wlOT4pxfoWPJhdSFzA19YPg1Zc8s3S3zjcPxLIWQapRXlA-StMrmUZDnNOwQmB1SwN"/>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-surface-dark group-hover:text-primary transition-colors">FRL & Air Preparation</h3>
+<p class="font-body-sm text-body-sm text-text-muted mt-2">Modular filters, precision diaphragm regulators, lubricators, auto-drain units, and shut-off dump valves.</p>
+</div>
+<a class="inline-flex items-center space-x-1 font-label-mono-sm text-label-mono-sm text-primary group-hover:text-primary-container mt-4 pt-3 border-t border-border-subtle" href="#contact">
+<span>Explore Products</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+<!-- Card 04 -->
+<div class="bg-surface-white border border-border-subtle p-5 rounded-lg flex flex-col justify-between hover:border-primary-container transition-all group">
+<div>
+<div class="flex justify-between items-start mb-3">
+<span class="font-label-mono-sm text-label-mono-sm text-primary font-bold">CATALOG // 04</span>
+<span class="text-label-mono-sm font-label-mono-sm bg-surface-light px-2 py-0.5 border border-border-subtle text-text-muted">HIGH FLOW</span>
+</div>
+<div class="w-full h-36 bg-surface-light mb-4 rounded overflow-hidden border border-border-subtle flex items-center justify-center relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Arrangement of nickel-plated brass push-in pneumatic fittings, flow control banjo valves, quick couplers, and coiled polyurethane pneumatic tubing laid out geometrically on a high-precision metal grid surface with soft industrial shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDwqXgC25r-GDJ0JUsZQaRJ2EHA3rezxLsNSlGgpSWp0MzfhC_CuXVqyOdaN7kS60Y2enNlITG6FtK0vrh3innnodu8KdLuDaTxR8VhJMejeiTM3oelfgoxwkAc34C7OKWiuHBimJBYjMpoMEaB2xMB2PMlP0xG3-j8OPDMGkK6U0LM_lDgZNU9tad4xctZdMuZwXDZkuZf7FIfm6qNj9KeGCXQ9MJ_0y8T0n7US76"/>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-surface-dark group-hover:text-primary transition-colors">Fittings & Tubing</h3>
+<p class="font-body-sm text-body-sm text-text-muted mt-2">Nickel-plated brass push-in fittings, PU, nylon and PTFE tubing, flow control throttle banjos, and quick couplings.</p>
+</div>
+<a class="inline-flex items-center space-x-1 font-label-mono-sm text-label-mono-sm text-primary group-hover:text-primary-container mt-4 pt-3 border-t border-border-subtle" href="#contact">
+<span>Explore Products</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+<!-- Card 05 -->
+<div class="bg-surface-white border border-border-subtle p-5 rounded-lg flex flex-col justify-between hover:border-primary-container transition-all group">
+<div>
+<div class="flex justify-between items-start mb-3">
+<span class="font-label-mono-sm text-label-mono-sm text-primary font-bold">CATALOG // 05</span>
+<span class="text-label-mono-sm font-label-mono-sm bg-surface-light px-2 py-0.5 border border-border-subtle text-text-muted">TONNAGE FORCE</span>
+</div>
+<div class="w-full h-36 bg-surface-light mb-4 rounded overflow-hidden border border-border-subtle flex items-center justify-center relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Heavy-duty floor-standing hydro-pneumatic C-frame press machine painted in industrial dark navy and signal red accents, featuring safety light curtains, digital stroke counter, and high-pressure intensifier cylinder in a high-tech workshop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPFC-wnYt0DTA4aD0QlBwYbHqIpy176LSsTfIv1Idk_hXeVBM3ZY75tll0_-bHmZZOcHzawIMxshe-STr9f_TEsOlXENLSRdM22FQIZ3YAfmzlj44HZ-QhyNbHJUCROVoJmdUr6t4cDcJVv7zyTWE6Hn27EMmqL9g5BPLHdnQ2letcxcyuBEjqV_KsADGUl-0cLeAGRzYXP3EGiNNWvlGlgOUsLeWwOKzENEMKRQHE"/>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-surface-dark group-hover:text-primary transition-colors">Hydro-Pneumatic Presses</h3>
+<p class="font-body-sm text-body-sm text-text-muted mt-2">Benchtop & C-frame press machines delivering 1 to 60 tons from standard factory compressed air supply.</p>
+</div>
+<a class="inline-flex items-center space-x-1 font-label-mono-sm text-label-mono-sm text-primary group-hover:text-primary-container mt-4 pt-3 border-t border-border-subtle" href="#contact">
+<span>Explore Products</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+<!-- Card 06 -->
+<div class="bg-surface-white border border-border-subtle p-5 rounded-lg flex flex-col justify-between hover:border-primary-container transition-all group">
+<div>
+<div class="flex justify-between items-start mb-3">
+<span class="font-label-mono-sm text-label-mono-sm text-primary font-bold">CATALOG // 06</span>
+<span class="text-label-mono-sm font-label-mono-sm bg-surface-light px-2 py-0.5 border border-border-subtle text-text-muted">HIGH RATIO</span>
+</div>
+<div class="w-full h-36 bg-surface-light mb-4 rounded overflow-hidden border border-border-subtle flex items-center justify-center relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Pneumatic driven liquid pump unit with stainless steel wetted parts, pilot valves, and high-pressure fluid outlet block mounted on a rigid test fixture under focused technical illumination." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAN04PMkpCqMt9vq5VySYqPfR621ZhCOyzjfRiToiGYx97iNXHW2StPBKTbLAz4VXWQL3M_PvYR3wQzfR5LIyETOo7LI5KjMSkEU6IaSM04hu5jdBQznPcQjoG95GJLaRx2TbfXLv6IKKF1n5p-t7ysiCxpphKhxoEXR3g-_dc6txqEjM4EfQphUtODQMWZr_AFK-8G7_5XfnPnFPqpU7gbNCkVEBlQUQswnTiryiLv"/>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-surface-dark group-hover:text-primary transition-colors">Hydro-Pneumatic Pumps</h3>
+<p class="font-body-sm text-body-sm text-text-muted mt-2">Air-driven liquid intensification pumps for hydrostatic testing, bolt tensioning, and chemical injection.</p>
+</div>
+<a class="inline-flex items-center space-x-1 font-label-mono-sm text-label-mono-sm text-primary group-hover:text-primary-container mt-4 pt-3 border-t border-border-subtle" href="#contact">
+<span>Explore Products</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+<!-- Card 07 -->
+<div class="bg-surface-white border border-border-subtle p-5 rounded-lg flex flex-col justify-between hover:border-primary-container transition-all group">
+<div>
+<div class="flex justify-between items-start mb-3">
+<span class="font-label-mono-sm text-label-mono-sm text-primary font-bold">CATALOG // 07</span>
+<span class="text-label-mono-sm font-label-mono-sm bg-surface-light px-2 py-0.5 border border-border-subtle text-text-muted">PRESSURE MULTIPLY</span>
+</div>
+<div class="w-full h-36 bg-surface-light mb-4 rounded overflow-hidden border border-border-subtle flex items-center justify-center relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Compact dual-chamber pneumatic air pressure booster with safety relief valve, surge tank, and inlet/outlet analog pressure gauges in a crisp industrial engineering setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQ2ejzwk9WI-GWcKqYA6nUY8rFNc1tUKfQapyKsePGPo9Q2IB8-mGDK9f6_84_XWuLEL2nA8fRPl0NPSFIABhchpFXK6aG_ZWRfDagQZ75fhWhtw-HOzNRDBVbe-pX-DxJL8TFC29MrrE8KvC6VKW9Ey4TlhJQXGQgy-Ggzgi4SL-IOeqUZE0sbQCZpTu3-8Xn6_MxErHXFeai1ahRvwkfF1W4D5SSW6ehaBnf8oad"/>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-surface-dark group-hover:text-primary transition-colors">Air Boosters</h3>
+<p class="font-body-sm text-body-sm text-text-muted mt-2">Self-contained 2:1 and 4:1 pressure intensifiers without electrical power requirement for localized point-of-use force.</p>
+</div>
+<a class="inline-flex items-center space-x-1 font-label-mono-sm text-label-mono-sm text-primary group-hover:text-primary-container mt-4 pt-3 border-t border-border-subtle" href="#contact">
+<span>Explore Products</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+<!-- Card 08 -->
+<div class="bg-surface-white border border-border-subtle p-5 rounded-lg flex flex-col justify-between hover:border-primary-container transition-all group">
+<div>
+<div class="flex justify-between items-start mb-3">
+<span class="font-label-mono-sm text-label-mono-sm text-primary font-bold">CATALOG // 08</span>
+<span class="text-label-mono-sm font-label-mono-sm bg-surface-light px-2 py-0.5 border border-border-subtle text-accent-signal font-bold">CUSTOM BORE</span>
+</div>
+<div class="w-full h-36 bg-surface-light mb-4 rounded overflow-hidden border border-border-subtle flex items-center justify-center relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Engineered custom automation assembly featuring integrated multi-axis pneumatic actuators, proximity sensors, custom end-effectors, and machined aluminum brackets on an automated indexing conveyor station." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9h6Nqnfgk6Wr2R2f0hsNHKQNfynpNDJD8LOECXMscfT1ILNt5AznxNKS8r199XOuhpPXCGGkKIlgI3PKDxFFKe8xA0izVaJ7Fl9Z8_cqOOHjMSf_EF0Xjq9nZH6dXtm_0zBbRxvWUOENCuFNjY0jgrh-v3sCXyQnChejAZoawQaD3dani0CGj5RoPVkWIm-KuRrF_pAkcQVTNwJ5gzQdr9kAwSZVDGKI5rWaVMS4S"/>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-surface-dark group-hover:text-primary transition-colors">Custom Pneumatic Solutions</h3>
+<p class="font-body-sm text-body-sm text-text-muted mt-2">Bespoke cylinder strokes, extreme high-temperature seals, non-standard mounting styles, and integrated multi-axis manifolds.</p>
+</div>
+<a class="inline-flex items-center space-x-1 font-label-mono-sm text-label-mono-sm text-primary group-hover:text-primary-container mt-4 pt-3 border-t border-border-subtle" href="#contact">
+<span>Explore Products</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. ABOUT PREVIEW (White #FFFFFF) -->
+<section class="bg-surface-white py-20 border-b border-border-subtle" id="about">
+<div class="max-w-7xl mx-auto px-space-lg md:px-margin">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Left: Workshop / Assembly Image -->
+<div class="lg:col-span-6">
+<div class="relative bg-surface-light border border-border-subtle p-2 rounded-lg">
+<div class="relative aspect-[4/3] overflow-hidden rounded">
+<img class="w-full h-full object-cover" data-alt="Wide-angle industrial engineering photograph of a modern manufacturing plant in Pune with high-precision CNC machines, calibrated test benches, technicians in clean navy safety uniforms inspecting pneumatic cylinder tolerances, and clean metallic floors under bright white fluorescent light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC765b1egTEEQr8IoiUPxCUUX5Ix0tndSQHhHFLjQFjm1o45nhx4R8IQ6rRgRNJK7vHsQ26Sb6rpfOUTwC4oyX5e8G23WdT1AvoWk3ZKSjLUAtN5YK1eap24bojZGd3WNp4V3hU07eK1ow6-wbYZqxk__i9cy6AJITmSS9nVTUICf-3V_EGEKrqszYlw2w-QUyv8Dt3-Ldgz-fcHwXcZT2KW4I-pFdwg-jUhjy7FZdD"/>
+<div class="absolute bottom-4 left-4 bg-surface-dark text-surface-white font-label-mono-sm text-label-mono-sm px-3 py-2 border border-border-dark flex items-center space-x-2">
+<span class="w-2 h-2 bg-accent-signal"></span>
+<span>FACILITY: CHAKAN INDUSTRIAL CORRIDOR, PUNE</span>
+</div>
+</div>
+<div class="flex justify-between items-center px-2 pt-3 text-label-mono-sm font-label-mono-sm text-text-muted">
+<span>ESTABLISHED MANUFACTURING CAPACITY</span>
+<span class="text-surface-dark font-bold">12,000+ UNITS / MONTH</span>
+</div>
+</div>
+</div>
+<!-- Right: Text & Capability Checklist -->
+<div class="lg:col-span-6 flex flex-col space-y-6">
+<div>
+<span class="font-label-mono-sm text-label-mono-sm text-primary uppercase font-bold tracking-wider">ABOUT ATHARV PNEUMATICS</span>
+<h2 class="font-headline-lg text-headline-lg text-surface-dark mt-2 tracking-tight">Engineering Solutions for Modern Industry.</h2>
+</div>
+<p class="font-body-md text-body-md text-text-muted">
+              Atharv Pneumatics is a premier manufacturer and engineering partner providing critical pneumatic systems, high-flow directional controls, and hydro-pneumatic intensification machinery. We engineer components to withstand rigorous duty cycles in automotive manufacturing, packaging automation, metal forming, and defense fabrication.
+            </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+<div class="flex items-start space-x-3 p-3 bg-surface-light border border-border-subtle rounded">
+<span class="material-symbols-outlined text-primary text-[20px]">check_box</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-surface-dark">Precision Components</h4>
+<p class="font-body-sm text-body-sm text-text-muted mt-0.5">CNC-honed cylinder barrels and low-friction dynamic seal profiles.</p>
+</div>
+</div>
+<div class="flex items-start space-x-3 p-3 bg-surface-light border border-border-subtle rounded">
+<span class="material-symbols-outlined text-primary text-[20px]">check_box</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-surface-dark">Industrial Automation</h4>
+<p class="font-body-sm text-body-sm text-text-muted mt-0.5">Drop-in compatibility with global robotics and PLC control systems.</p>
+</div>
+</div>
+<div class="flex items-start space-x-3 p-3 bg-surface-light border border-border-subtle rounded">
+<span class="material-symbols-outlined text-primary text-[20px]">check_box</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-surface-dark">Custom Engineering</h4>
+<p class="font-body-sm text-body-sm text-text-muted mt-0.5">Application-tailored bore sizes, magnetic reed sensors, and strokes.</p>
+</div>
+</div>
+<div class="flex items-start space-x-3 p-3 bg-surface-light border border-border-subtle rounded">
+<span class="material-symbols-outlined text-primary text-[20px]">check_box</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-surface-dark">Technical Support</h4>
+<p class="font-body-sm text-body-sm text-text-muted mt-0.5">Direct design assistance, force-stroke calculations, and CAD models.</p>
+</div>
+</div>
+</div>
+<div class="pt-4">
+<a class="inline-flex items-center space-x-2 text-primary hover:text-primary-container font-label-mono-sm text-label-mono-sm uppercase font-bold tracking-wider" href="#about">
+<span>About Atharv Pneumatics</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. ENGINEERING CAPABILITIES (Cool Light Grey/Blue #EFF4FF) -->
+<section class="bg-surface-container-low py-20 border-b border-border-subtle">
+<div class="max-w-7xl mx-auto px-space-lg md:px-margin">
+<div class="text-center max-w-2xl mx-auto mb-14">
+<span class="font-label-mono-sm text-label-mono-sm text-primary uppercase font-bold tracking-wider">CORE PILLARS</span>
+<h2 class="font-headline-lg text-headline-lg text-surface-dark mt-2 tracking-tight">Built Around Engineering.</h2>
+<p class="font-body-md text-body-md text-text-muted mt-2">Every component undergoes 100% pneumatic pressure holding verification before leaving our facility.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Block 1: Precision -->
+<div class="bg-surface-white p-6 border border-border-subtle rounded-lg shadow-sm hover:border-primary-container transition-all">
+<div class="w-12 h-12 bg-surface-container flex items-center justify-center rounded-lg text-primary mb-4">
+<span class="material-symbols-outlined text-[28px]">precision_manufacturing</span>
+</div>
+<div class="flex items-center justify-between mb-2">
+<h3 class="font-headline-sm text-headline-sm text-surface-dark">PRECISION</h3>
+<span class="font-label-mono-sm text-label-mono-sm text-text-muted">±0.005mm</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted leading-relaxed">
+              Ultra-tight machining tolerances on rod guides, hard chrome plating, and diamond-burnished bore profiles for zero blow-by performance.
+            </p>
+</div>
+<!-- Block 2: Reliability -->
+<div class="bg-surface-white p-6 border border-border-subtle rounded-lg shadow-sm hover:border-primary-container transition-all">
+<div class="w-12 h-12 bg-surface-container flex items-center justify-center rounded-lg text-primary mb-4">
+<span class="material-symbols-outlined text-[28px]">verified</span>
+</div>
+<div class="flex items-center justify-between mb-2">
+<h3 class="font-headline-sm text-headline-sm text-surface-dark">RELIABILITY</h3>
+<span class="font-label-mono-sm text-label-mono-sm text-text-muted">10M CYCLES</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted leading-relaxed">
+              Engineered with industrial-grade polyurethane and Viton elastomer seals to ensure continuous multi-shift production uptime.
+            </p>
+</div>
+<!-- Block 3: Customization -->
+<div class="bg-surface-white p-6 border border-border-subtle rounded-lg shadow-sm hover:border-primary-container transition-all">
+<div class="w-12 h-12 bg-surface-container flex items-center justify-center rounded-lg text-primary mb-4">
+<span class="material-symbols-outlined text-[28px]">tune</span>
+</div>
+<div class="flex items-center justify-between mb-2">
+<h3 class="font-headline-sm text-headline-sm text-surface-dark">CUSTOMIZATION</h3>
+<span class="font-label-mono-sm text-label-mono-sm text-text-muted">MADE-TO-SPEC</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted leading-relaxed">
+              Non-standard strokes, specialized stainless steel rods, high-temperature coils, and custom manifold block porting configurations.
+            </p>
+</div>
+<!-- Block 4: Support -->
+<div class="bg-surface-white p-6 border border-border-subtle rounded-lg shadow-sm hover:border-primary-container transition-all">
+<div class="w-12 h-12 bg-surface-container flex items-center justify-center rounded-lg text-primary mb-4">
+<span class="material-symbols-outlined text-[28px]">contact_support</span>
+</div>
+<div class="flex items-center justify-between mb-2">
+<h3 class="font-headline-sm text-headline-sm text-surface-dark">SUPPORT</h3>
+<span class="font-label-mono-sm text-label-mono-sm text-text-muted">24H TURNAROUND</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted leading-relaxed">
+              In-house application engineers for pneumatic circuit design, air consumption sizing, and complete CAD data provisioning.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. FEATURED PRODUCTS (White #FFFFFF) - Strictly B2B Enquiry -->
+<section class="bg-surface-white py-20 border-b border-border-subtle">
+<div class="max-w-7xl mx-auto px-space-lg md:px-margin">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+<div>
+<div class="inline-flex items-center space-x-2 mb-2">
+<span class="w-2 h-2 bg-accent-signal"></span>
+<span class="font-label-mono-sm text-label-mono-sm text-accent-signal uppercase">HIGH DEMAND SPECIFICATIONS</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-surface-dark tracking-tight">Featured Products</h2>
+<p class="font-body-md text-body-md text-text-muted mt-1">B2B Industrial Catalog — Enquire for Custom Specifications and Volume Pricing.</p>
+</div>
+<div class="mt-4 md:mt-0">
+<span class="font-label-mono-sm text-label-mono-sm text-text-muted bg-surface-light border border-border-subtle px-3 py-1.5 rounded">
+              STANDARD LEAD TIME: 24–48 HRS
+            </span>
+</div>
+</div>
+<!-- 6 Technical Product Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Product 1 -->
+<div class="border border-border-subtle bg-surface-white rounded-lg p-5 flex flex-col justify-between hover:border-primary-container transition-all">
+<div>
+<div class="flex justify-between items-center pb-3 border-b border-border-subtle mb-4">
+<span class="font-label-mono-sm text-label-mono-sm text-text-muted">SKU: AP-CYL-15552</span>
+<span class="font-label-mono-sm text-label-mono-sm bg-surface-container px-2 py-0.5 text-primary rounded font-bold">IN STOCK</span>
+</div>
+<div class="h-44 bg-surface-light rounded overflow-hidden mb-4 border border-border-subtle flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Technical product image of an ISO 15552 standard pneumatic cylinder showing double-acting profile tube, chrome-plated piston rod with male thread, and adjustable end cushioning screws in an industrial studio setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC720OaRuhk7BXKVet_py8gFp2dg8VPZF9RFV74C_a1S6H21Y9kpcQ_ydJZriljL6Aa7p4nFAzlnn-5JE_aDyvN12aHtYzEDsmKbPi7iPtfu9zMBg4pqLL1JEk3ksHiF8_5M4TXFCsp1Nid0aZoP-wM0cCdJWY6Iultg5ZE2it9g-QJ11tQwf0jghUWocjn7PgN2lyMfusPo1h58z05PNaVI8tVuNXeI0RR2jrkko4E"/>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-surface-dark">Pneumatic Cylinder ISO 15552</h3>
+<p class="font-body-sm text-body-sm text-text-muted mt-1">Magnetic piston standard, adjustable pneumatic end cushioning at both ends.</p>
+<!-- Technical Specification Table in Monospace -->
+<div class="mt-4 bg-surface-light border border-border-subtle p-3 rounded space-y-1.5 font-label-mono-sm text-label-mono-sm">
+<div class="flex justify-between"><span class="text-text-muted">BORE:</span><span class="text-surface-dark font-bold">Ø 32mm to 200mm</span></div>
+<div class="flex justify-between"><span class="text-text-muted">STROKE:</span><span class="text-surface-dark font-bold">25mm to 1000mm</span></div>
+<div class="flex justify-between"><span class="text-text-muted">PRESSURE:</span><span class="text-surface-dark font-bold">1.0 to 10.0 Bar</span></div>
+<div class="flex justify-between"><span class="text-text-muted">PORT SIZE:</span><span class="text-surface-dark font-bold">G1/8" to G1/2"</span></div>
+</div>
+</div>
+<!-- B2B Actions (No Cart, Enquiry Only) -->
+<div class="grid grid-cols-2 gap-3 mt-6 pt-4 border-t border-border-subtle">
+<a class="inline-flex items-center justify-center bg-surface-light hover:bg-surface-container border border-border-subtle text-surface-dark font-label-mono-sm text-label-mono-sm py-2 rounded" href="#contact">
+                View Product
+              </a>
+<a class="inline-flex items-center justify-center bg-accent-signal hover:bg-tertiary-container text-surface-white font-label-mono-sm text-label-mono-sm py-2 rounded font-bold" href="#contact">
+                Get Quote
+              </a>
+</div>
+</div>
+<!-- Product 2 -->
+<div class="border border-border-subtle bg-surface-white rounded-lg p-5 flex flex-col justify-between hover:border-primary-container transition-all">
+<div>
+<div class="flex justify-between items-center pb-3 border-b border-border-subtle mb-4">
+<span class="font-label-mono-sm text-label-mono-sm text-text-muted">SKU: AP-VLV-52-SOL</span>
+<span class="font-label-mono-sm text-label-mono-sm bg-surface-container px-2 py-0.5 text-primary rounded font-bold">IN STOCK</span>
+</div>
+<div class="h-44 bg-surface-light rounded overflow-hidden mb-4 border border-border-subtle flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Technical product shot of a 5/2-way single solenoid directional control pneumatic valve featuring a DIN connector with red LED status indicator and override push-button against a neutral grey studio setup." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3MtUCRqgYEuHiBdQRKZLKLrzcy073lGYryFXKgo6Egid6HW1IbWbaxTdbSMQ61si7SYMzJybNjWlS4I4U8YULxntzv9-oUWgev1d-AZ20sgpyT9uwMgwJCSY-0t0iBDdMCk1_ECAkGCH09U0KSxDXbSXgoyQpgrrYEJ77dAOsPclBSFkvHg7cMp77-xPsSgXw7ZylNSddq3k3GKtZO_WBB42T4TKusGQFYTmisIMr"/>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-surface-dark">5/2 Way Solenoid Valve</h3>
+<p class="font-body-sm text-body-sm text-text-muted mt-1">Single/Double solenoid pilot actuated, low wattage coil, manual override.</p>
+<!-- Technical Specification Table in Monospace -->
+<div class="mt-4 bg-surface-light border border-border-subtle p-3 rounded space-y-1.5 font-label-mono-sm text-label-mono-sm">
+<div class="flex justify-between"><span class="text-text-muted">BORE / ORIFICE:</span><span class="text-surface-dark font-bold">14 mm² to 30 mm²</span></div>
+<div class="flex justify-between"><span class="text-text-muted">FLOW:</span><span class="text-surface-dark font-bold">950 LPM</span></div>
+<div class="flex justify-between"><span class="text-text-muted">PRESSURE:</span><span class="text-surface-dark font-bold">1.5 to 8.0 Bar</span></div>
+<div class="flex justify-between"><span class="text-text-muted">PORT SIZE:</span><span class="text-surface-dark font-bold">G1/4" BSP</span></div>
+</div>
+</div>
+<!-- B2B Actions -->
+<div class="grid grid-cols-2 gap-3 mt-6 pt-4 border-t border-border-subtle">
+<a class="inline-flex items-center justify-center bg-surface-light hover:bg-surface-container border border-border-subtle text-surface-dark font-label-mono-sm text-label-mono-sm py-2 rounded" href="#contact">
+                View Product
+              </a>
+<a class="inline-flex items-center justify-center bg-accent-signal hover:bg-tertiary-container text-surface-white font-label-mono-sm text-label-mono-sm py-2 rounded font-bold" href="#contact">
+                Get Quote
+              </a>
+</div>
+</div>
+<!-- Product 3 -->
+<div class="border border-border-subtle bg-surface-white rounded-lg p-5 flex flex-col justify-between hover:border-primary-container transition-all">
+<div>
+<div class="flex justify-between items-center pb-3 border-b border-border-subtle mb-4">
+<span class="font-label-mono-sm text-label-mono-sm text-text-muted">SKU: AP-FRL-MOD-03</span>
+<span class="font-label-mono-sm text-label-mono-sm bg-surface-container px-2 py-0.5 text-primary rounded font-bold">IN STOCK</span>
+</div>
+<div class="h-44 bg-surface-light rounded overflow-hidden mb-4 border border-border-subtle flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Detailed studio photo of an industrial modular FRL unit complete with air filter, pressure regulator with dial gauge, and oil lubricator bowl equipped with a metal bowl protector on a crisp white surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3NLl17o4PdZVJmHi5y8cp3BE8JLENRim_xz6zA9H1I50MApjiHA-H3UnC1TtQgabvOHllFOQQgopprEpLgvY2rOv3f9JF8V6DEgPUCYj7XS0dlvdYjXXD_Ntf3PWoGC7jWkKtzRtOOUbjjNe6QFXIlaZnuZuGPSslY4QHcZbHUTcj8edNEMkownSEq0X9YiuE0saa5V4xD9q2RirdA4P5D8XDVRtr7G2cLXCQrfgG"/>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-surface-dark">Modular FRL Unit</h3>
+<p class="font-body-sm text-body-sm text-text-muted mt-1">High-efficiency 5-micron sintered bronze filter element with auto-drain.</p>
+<!-- Technical Specification Table in Monospace -->
+<div class="mt-4 bg-surface-light border border-border-subtle p-3 rounded space-y-1.5 font-label-mono-sm text-label-mono-sm">
+<div class="flex justify-between"><span class="text-text-muted">FILTRATION:</span><span class="text-surface-dark font-bold">5 µm / 25 µm</span></div>
+<div class="flex justify-between"><span class="text-text-muted">MAX INLET:</span><span class="text-surface-dark font-bold">16.0 Bar</span></div>
+<div class="flex justify-between"><span class="text-text-muted">REGULATING:</span><span class="text-surface-dark font-bold">0.5 to 12.0 Bar</span></div>
+<div class="flex justify-between"><span class="text-text-muted">PORT SIZE:</span><span class="text-surface-dark font-bold">G1/4" to G1"</span></div>
+</div>
+</div>
+<!-- B2B Actions -->
+<div class="grid grid-cols-2 gap-3 mt-6 pt-4 border-t border-border-subtle">
+<a class="inline-flex items-center justify-center bg-surface-light hover:bg-surface-container border border-border-subtle text-surface-dark font-label-mono-sm text-label-mono-sm py-2 rounded" href="#contact">
+                View Product
+              </a>
+<a class="inline-flex items-center justify-center bg-accent-signal hover:bg-tertiary-container text-surface-white font-label-mono-sm text-label-mono-sm py-2 rounded font-bold" href="#contact">
+                Get Quote
+              </a>
+</div>
+</div>
+<!-- Product 4 -->
+<div class="border border-border-subtle bg-surface-white rounded-lg p-5 flex flex-col justify-between hover:border-primary-container transition-all">
+<div>
+<div class="flex justify-between items-center pb-3 border-b border-border-subtle mb-4">
+<span class="font-label-mono-sm text-label-mono-sm text-text-muted">SKU: AP-PRS-10T-HYD</span>
+<span class="font-label-mono-sm text-label-mono-sm bg-tertiary-fixed text-on-tertiary-fixed px-2 py-0.5 rounded font-bold">CUSTOM BORE</span>
+</div>
+<div class="h-44 bg-surface-light rounded overflow-hidden mb-4 border border-border-subtle flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Technical machinery photo of a 10-Ton hydro-pneumatic benchtop press with optical cycle buttons, pressure gauge, and robust welded steel C-frame structure under neutral workshop lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDK1IGEKuQKw4jdseMkMhvWftuzt14ZCqW-sloHcorbkOuIZvx3BzPRppC8oqba4BBVjkvghpITRbIZYG-B2r-02D6xA1wLEehEEwJo5E8RLE2FLEy5-XHp5UL8QC05HCrvDUOUdJ3Fe6tx-QTXuryehwsG7Ar5vqUjBhhf0YcD-eO2Te6pFGGd4nOE1cWpHVF5CW_MKEShveKg7I6tzkcK_g7yQulQY7nhqFX3KN2X"/>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-surface-dark">Hydro-Pneumatic Press 10T</h3>
+<p class="font-body-sm text-body-sm text-text-muted mt-1">High-speed approach stroke with automatic power stroke intensification.</p>
+<!-- Technical Specification Table in Monospace -->
+<div class="mt-4 bg-surface-light border border-border-subtle p-3 rounded space-y-1.5 font-label-mono-sm text-label-mono-sm">
+<div class="flex justify-between"><span class="text-text-muted">OUTPUT FORCE:</span><span class="text-surface-dark font-bold">100 kN (10 Tons)</span></div>
+<div class="flex justify-between"><span class="text-text-muted">TOTAL STROKE:</span><span class="text-surface-dark font-bold">100 mm</span></div>
+<div class="flex justify-between"><span class="text-text-muted">POWER STROKE:</span><span class="text-surface-dark font-bold">12 mm</span></div>
+<div class="flex justify-between"><span class="text-text-muted">AIR SUPPLY:</span><span class="text-surface-dark font-bold">6 Bar Constant</span></div>
+</div>
+</div>
+<!-- B2B Actions -->
+<div class="grid grid-cols-2 gap-3 mt-6 pt-4 border-t border-border-subtle">
+<a class="inline-flex items-center justify-center bg-surface-light hover:bg-surface-container border border-border-subtle text-surface-dark font-label-mono-sm text-label-mono-sm py-2 rounded" href="#contact">
+                View Product
+              </a>
+<a class="inline-flex items-center justify-center bg-accent-signal hover:bg-tertiary-container text-surface-white font-label-mono-sm text-label-mono-sm py-2 rounded font-bold" href="#contact">
+                Get Quote
+              </a>
+</div>
+</div>
+<!-- Product 5 -->
+<div class="border border-border-subtle bg-surface-white rounded-lg p-5 flex flex-col justify-between hover:border-primary-container transition-all">
+<div>
+<div class="flex justify-between items-center pb-3 border-b border-border-subtle mb-4">
+<span class="font-label-mono-sm text-label-mono-sm text-text-muted">SKU: AP-BST-2X-HIGH</span>
+<span class="font-label-mono-sm text-label-mono-sm bg-surface-container px-2 py-0.5 text-primary rounded font-bold">IN STOCK</span>
+</div>
+<div class="h-44 bg-surface-light rounded overflow-hidden mb-4 border border-border-subtle flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Industrial equipment image of an air-driven pressure booster regulator unit with precision analog gauges, inlet regulator, and high-strength aluminum body resting on an engineering datasheet." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4oQAt5DNCOsD6jXMOPEk8M2qzIO4XidpJqaQUU6iOMf5IK_6uKIk7Yv3szDneJLYtTDf_lmg686lX3fra2y27wTyGsMpsp7jMfTqu1vouPUMneTNYLKckByj5JutJvZ3YMvkoz5GOBDZvizqdVImklo8KuP1849Wb3Xl6VEQJ5C-nzuurtO1FmzWmRjjyz7x7VC2uanyR5bif1rPWQ_mBchCfusKQLLopeocSi4hF"/>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-surface-dark">High-Pressure Air Booster</h3>
+<p class="font-body-sm text-body-sm text-text-muted mt-1">2:1 ratio pneumatic pressure amplifier, no electricity required.</p>
+<!-- Technical Specification Table in Monospace -->
+<div class="mt-4 bg-surface-light border border-border-subtle p-3 rounded space-y-1.5 font-label-mono-sm text-label-mono-sm">
+<div class="flex justify-between"><span class="text-text-muted">PRESSURE RATIO:</span><span class="text-surface-dark font-bold">2 : 1</span></div>
+<div class="flex justify-between"><span class="text-text-muted">OUTLET RANGE:</span><span class="text-surface-dark font-bold">4.0 to 16.0 Bar</span></div>
+<div class="flex justify-between"><span class="text-text-muted">FLOW CAPACITY:</span><span class="text-surface-dark font-bold">1200 LPM</span></div>
+<div class="flex justify-between"><span class="text-text-muted">PORT SIZE:</span><span class="text-surface-dark font-bold">G3/8" BSP</span></div>
+</div>
+</div>
+<!-- B2B Actions -->
+<div class="grid grid-cols-2 gap-3 mt-6 pt-4 border-t border-border-subtle">
+<a class="inline-flex items-center justify-center bg-surface-light hover:bg-surface-container border border-border-subtle text-surface-dark font-label-mono-sm text-label-mono-sm py-2 rounded" href="#contact">
+                View Product
+              </a>
+<a class="inline-flex items-center justify-center bg-accent-signal hover:bg-tertiary-container text-surface-white font-label-mono-sm text-label-mono-sm py-2 rounded font-bold" href="#contact">
+                Get Quote
+              </a>
+</div>
+</div>
+<!-- Product 6 -->
+<div class="border border-border-subtle bg-surface-white rounded-lg p-5 flex flex-col justify-between hover:border-primary-container transition-all">
+<div>
+<div class="flex justify-between items-center pb-3 border-b border-border-subtle mb-4">
+<span class="font-label-mono-sm text-label-mono-sm text-text-muted">SKU: AP-FIT-BRS-PKG</span>
+<span class="font-label-mono-sm text-label-mono-sm bg-surface-container px-2 py-0.5 text-primary rounded font-bold">IN STOCK</span>
+</div>
+<div class="h-44 bg-surface-light rounded overflow-hidden mb-4 border border-border-subtle flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Engineered group shot of full nickel-plated metallic brass push-in fittings including elbows, straight connectors, and tees with stainless steel gripping collets shown in a high-resolution technical catalog format." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6aWOUx47IWuz7aQ2yHMOHAw91bDwaKUyFLZ41LDFv_1MBbvAFo2w5hVB74K73iDr9wmiiw_NY46DzazNw8JI7M2x7HNVXcoKWTlTMIs1DnuW6079MHFZXZXYX6N_Z8bMPiiaydRPlDYQyijHfYe0uP7lVT_XJBujSfeNh4pli5Z5r3rfkby3nT9a26GiFslDAIjA94FoLcI1ZgzFOBzYGl3112x6EeYtA_lhWS6gY"/>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-surface-dark">Brass Push-in Fittings</h3>
+<p class="font-body-sm text-body-sm text-text-muted mt-1">Full metal nickel-plated construction with Viton O-rings for severe thermal environments.</p>
+<!-- Technical Specification Table in Monospace -->
+<div class="mt-4 bg-surface-light border border-border-subtle p-3 rounded space-y-1.5 font-label-mono-sm text-label-mono-sm">
+<div class="flex justify-between"><span class="text-text-muted">TUBE OD:</span><span class="text-surface-dark font-bold">Ø 4mm to 16mm</span></div>
+<div class="flex justify-between"><span class="text-text-muted">THREADS:</span><span class="text-surface-dark font-bold">M5, G1/8" to G1/2"</span></div>
+<div class="flex justify-between"><span class="text-text-muted">MAX PRESSURE:</span><span class="text-surface-dark font-bold">20.0 Bar</span></div>
+<div class="flex justify-between"><span class="text-text-muted">TEMP RANGE:</span><span class="text-surface-dark font-bold">-20°C to +150°C</span></div>
+</div>
+</div>
+<!-- B2B Actions -->
+<div class="grid grid-cols-2 gap-3 mt-6 pt-4 border-t border-border-subtle">
+<a class="inline-flex items-center justify-center bg-surface-light hover:bg-surface-container border border-border-subtle text-surface-dark font-label-mono-sm text-label-mono-sm py-2 rounded" href="#contact">
+                View Product
+              </a>
+<a class="inline-flex items-center justify-center bg-accent-signal hover:bg-tertiary-container text-surface-white font-label-mono-sm text-label-mono-sm py-2 rounded font-bold" href="#contact">
+                Get Quote
+              </a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 7. WHY CHOOSE ATHARV (Dark Navy #0B1628) -->
+<section class="bg-surface-dark text-text-inverse py-20 border-b border-border-dark blueprint-grid">
+<div class="max-w-7xl mx-auto px-space-lg md:px-margin">
+<div class="text-center max-w-2xl mx-auto mb-16">
+<span class="font-label-mono-sm text-label-mono-sm text-primary-fixed uppercase font-bold tracking-wider">COMPETITIVE ADVANTAGE</span>
+<h2 class="font-headline-lg text-headline-lg text-surface-white mt-2 tracking-tight">Why Industry Chooses Atharv Pneumatics</h2>
+<p class="font-body-md text-body-md text-text-muted mt-2">Supplying tier-1 automotive manufacturing plants, packaging OEM builders, and precision tooling facilities across India and globally.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Reason 1 -->
+<div class="bg-surface-dark-secondary p-6 border border-border-dark rounded-lg">
+<div class="flex items-center space-x-3 mb-4">
+<span class="material-symbols-outlined text-primary-fixed text-[24px]">architecture</span>
+<h3 class="font-headline-sm text-headline-sm text-surface-white">Precision Engineering</h3>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted leading-relaxed">
+              Every cylinder bore is honed to micro-inch surface finishes, reducing friction loss and extending pneumatic seal longevity by over 300% under high frequency operation.
+            </p>
+</div>
+<!-- Reason 2 -->
+<div class="bg-surface-dark-secondary p-6 border border-border-dark rounded-lg">
+<div class="flex items-center space-x-3 mb-4">
+<span class="material-symbols-outlined text-primary-fixed text-[24px]">verified</span>
+<h3 class="font-headline-sm text-headline-sm text-surface-white">Quality Components</h3>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted leading-relaxed">
+              We exclusively use aircraft-grade 6063-T6 aluminum extrusion, hardened chrome piston rods, and European-manufactured sealing systems to guarantee zero defects.
+            </p>
+</div>
+<!-- Reason 3 -->
+<div class="bg-surface-dark-secondary p-6 border border-border-dark rounded-lg">
+<div class="flex items-center space-x-3 mb-4">
+<span class="material-symbols-outlined text-primary-fixed text-[24px]">settings_suggest</span>
+<h3 class="font-headline-sm text-headline-sm text-surface-white">Application-Focused Solutions</h3>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted leading-relaxed">
+              Our engineering team doesn't just sell parts; we analyze your pneumatic flow requirements, pressure drops, and load dynamics to recommend optimal sizing.
+            </p>
+</div>
+<!-- Reason 4 -->
+<div class="bg-surface-dark-secondary p-6 border border-border-dark rounded-lg">
+<div class="flex items-center space-x-3 mb-4">
+<span class="material-symbols-outlined text-primary-fixed text-[24px]">tune</span>
+<h3 class="font-headline-sm text-headline-sm text-surface-white">Custom Requirements</h3>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted leading-relaxed">
+              From specialized cylinder mounting flanges to extreme heat Viton assemblies, custom stroke cylinders are fabricated in-house with rapid lead times.
+            </p>
+</div>
+<!-- Reason 5 -->
+<div class="bg-surface-dark-secondary p-6 border border-border-dark rounded-lg">
+<div class="flex items-center space-x-3 mb-4">
+<span class="material-symbols-outlined text-primary-fixed text-[24px]">quick_reference</span>
+<h3 class="font-headline-sm text-headline-sm text-surface-white">Responsive Support</h3>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted leading-relaxed">
+              Direct access to mechanical application engineers. No automated call trees—receive immediate technical specifications and CAD drawings within hours.
+            </p>
+</div>
+<!-- Reason 6 -->
+<div class="bg-surface-dark-secondary p-6 border border-border-dark rounded-lg">
+<div class="flex items-center space-x-3 mb-4">
+<span class="material-symbols-outlined text-primary-fixed text-[24px]">shield</span>
+<h3 class="font-headline-sm text-headline-sm text-surface-white">Industrial Reliability</h3>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted leading-relaxed">
+              Designed specifically for harsh Indian industrial environments characterized by voltage fluctuations, heat, and ambient airborne particulates.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- 8. ENQUIRY CTA (Dark Industrial #10243F) -->
+<section class="bg-surface-dark-secondary py-20 border-b border-border-dark relative overflow-hidden" id="contact">
+<div class="max-w-7xl mx-auto px-space-lg md:px-margin relative z-10">
+<div class="bg-surface-dark p-8 md:p-14 border border-border-dark rounded-lg flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+<div class="max-w-2xl">
+<span class="font-label-mono-sm text-label-mono-sm text-accent-signal uppercase font-bold tracking-wider">DIRECT ENGINEERING INTAKE</span>
+<h2 class="font-headline-lg text-headline-lg text-surface-white mt-2 tracking-tight">Have a Pneumatic Requirement?</h2>
+<p class="font-body-md text-body-md text-text-muted mt-2">
+              Share your application or component requirement with our engineering team. We assist with force calculations, system retrofits, and high-volume OEM quotes.
+            </p>
+<div class="flex flex-wrap items-center gap-6 mt-6 font-label-mono-sm text-label-mono-sm text-text-muted">
+<span class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-primary-fixed text-[18px]">phone</span>
+<span>+91 (0) 20 4800 1200</span>
+</span>
+<span class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-primary-fixed text-[18px]">mail</span>
+<span>sales@atharvpneumatics.com</span>
+</span>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row gap-4">
+<a class="inline-flex items-center justify-center space-x-2 bg-accent-signal hover:bg-tertiary-container text-surface-white font-label-mono-sm text-label-mono-sm uppercase tracking-wider px-6 py-4 rounded-lg transition-colors shadow-sm" href="mailto:sales@atharvpneumatics.com?subject=Industrial%20Pneumatics%20Quote%20Request">
+<span>Request a Quote</span>
+<span class="material-symbols-outlined text-[18px]">send</span>
+</a>
+<a class="inline-flex items-center justify-center space-x-2 bg-surface-dark-secondary hover:bg-border-dark border border-border-dark text-surface-white font-label-mono-sm text-label-mono-sm uppercase tracking-wider px-6 py-4 rounded-lg transition-colors" href="tel:+912048001200">
+<span>Contact Engineering Team</span>
+<span class="material-symbols-outlined text-[18px]">engineering</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- 9. GLOBAL FOOTER (Shared Components JSON execution) -->
+<footer class="bg-surface-dark docked full-width bottom-0 border-t border-border-dark">
+<div class="w-full px-space-lg md:px-margin max-w-7xl mx-auto py-space-xl">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-border-dark">
+<!-- Col 1: Brand & Identity -->
+<div class="flex flex-col space-y-4">
+<div class="flex items-center space-x-3">
+<img alt="Atharv Pneumatics Industrial Logo" class="h-9 w-9 object-contain rounded-lg" src="https://lh3.googleusercontent.com/aida/AEtjO1VD04C-nGsSVb1HR0Ic91rUfSEy4IBIUc7KASOPB5Qy02F18SbGuTcJNURPZIG8zF8jUg-Pj5SznUhX_N3N3IXZvgBE6pJsXp3Gq6_p8BWp2xFrV5e9pVKL-DEWJGy8pZItZGP-qmfmwlVj8mO8ZkfeSs52twpIpVbp9CHsAcYGtV7vpH5F1uSwMwO-3e45pib5WJIcBn90sjHtvjIYb_I47NxSVkgowlhRPHb15yjH"/>
+<span class="text-headline-sm font-headline-sm font-extrabold text-surface-white uppercase tracking-tight">Atharv Pneumatics</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted leading-relaxed">
+            ISO 9001:2015 certified manufacturer of pneumatic cylinders, high-pressure valves, and hydro-pneumatic automation systems.
+          </p>
+<div class="font-label-mono-sm text-label-mono-sm text-text-muted pt-2">
+<span>PLANT: GAT NO. 1284, CHAKAN INDUSTRIAL AREA, PUNE, MAHARASHTRA 410501, INDIA</span>
+</div>
+</div>
+<!-- Col 2: Product Catalog (Links from Shared JSON) -->
+<div class="flex flex-col space-y-3">
+<span class="font-label-mono-sm text-label-mono-sm text-surface-white uppercase font-bold tracking-wider">Product Catalog</span>
+<ul class="space-y-2 font-body-sm text-body-sm">
+<li><a class="text-text-muted hover:text-surface-white transition-colors" href="#products">Pneumatic Cylinders</a></li>
+<li><a class="text-text-muted hover:text-surface-white transition-colors" href="#products">Valves & Manifolds</a></li>
+<li><a class="text-text-muted hover:text-surface-white transition-colors" href="#products">FRL Air Preparation</a></li>
+<li><a class="text-text-muted hover:text-surface-white transition-colors" href="#products">Hydro-Pneumatic Systems</a></li>
+</ul>
+</div>
+<!-- Col 3: Technical & Compliance (Links from Shared JSON) -->
+<div class="flex flex-col space-y-3">
+<span class="font-label-mono-sm text-label-mono-sm text-surface-white uppercase font-bold tracking-wider">Engineering Portal</span>
+<ul class="space-y-2 font-body-sm text-body-sm">
+<li><a class="text-text-muted hover:text-surface-white transition-colors" href="#about">Quality Compliance</a></li>
+<li><a class="text-text-muted hover:text-surface-white transition-colors" href="#products">Technical Data Sheets</a></li>
+<li><a class="text-text-muted hover:text-surface-white transition-colors" href="#products">CAD Portal</a></li>
+<li><a class="text-text-muted hover:text-surface-white transition-colors" href="#contact">Privacy Policy</a></li>
+</ul>
+</div>
+<!-- Col 4: Technical Contact -->
+<div class="flex flex-col space-y-3">
+<span class="font-label-mono-sm text-label-mono-sm text-surface-white uppercase font-bold tracking-wider">Engineering Support</span>
+<div class="space-y-2 font-body-sm text-body-sm text-text-muted">
+<p><span class="text-surface-white font-medium">Headquarters Desk:</span><br/>+91 (0) 20 4800 1200</p>
+<p><span class="text-surface-white font-medium">Technical Enquiries:</span><br/>engineering@atharvpneumatics.com</p>
+<p><span class="text-surface-white font-medium">Operating Hours:</span><br/>Mon – Sat: 08:30 – 18:00 IST</p>
+</div>
+</div>
+</div>
+<!-- Footer Bottom Copyright Bar -->
+<div class="pt-8 flex flex-col md:flex-row justify-between items-center text-label-mono-sm font-label-mono-sm text-text-muted gap-4">
+<div>
+          © 2026 Atharv Pneumatics Industrial Automation. All Rights Reserved. Engineered for Precision.
+        </div>
+<div class="flex items-center space-x-6">
+<span class="flex items-center space-x-1.5">
+<span class="w-2 h-2 bg-accent-signal"></span>
+<span>SYSTEM STATUS: OPERATIONAL</span>
+</span>
+<a class="hover:text-surface-white transition-colors flex items-center space-x-1" href="#home">
+<span>BACK TO TOP</span>
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

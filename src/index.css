@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-surface-white text-text-primary font-body-md text-body-md antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    @apply bg-primary-container text-surface-white;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1d4ed8;
+    outline-offset: 2px;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font-family: inherit;
+  }
+}
+
+@layer components {
+  /* Technical blueprint grids from the Stitch design system */
+  .blueprint-grid {
+    background-size: 32px 32px;
+    background-image:
+      linear-gradient(to right, rgba(226, 232, 240, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(226, 232, 240, 0.08) 1px, transparent 1px);
+  }
+
+  .blueprint-grid-strong {
+    background-size: 32px 32px;
+    background-image:
+      linear-gradient(to right, rgba(30, 58, 95, 0.35) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(30, 58, 95, 0.35) 1px, transparent 1px);
+  }
+
+  .blueprint-grid-light {
+    background-size: 24px 24px;
+    background-image:
+      linear-gradient(to right, rgba(30, 58, 95, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(30, 58, 95, 0.06) 1px, transparent 1px);
+  }
+
+  .blueprint-grid-panel {
+    background-size: 24px 24px;
+    background-image:
+      linear-gradient(to right, rgba(226, 232, 240, 0.45) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(226, 232, 240, 0.45) 1px, transparent 1px);
+  }
+
+  .blueprint-grid-dark {
+    background-size: 32px 32px;
+    background-image:
+      linear-gradient(to right, rgba(183, 196, 255, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(183, 196, 255, 0.07) 1px, transparent 1px);
+  }
+
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    display: inline-block;
+    vertical-align: middle;
+    line-height: 1;
+    font-size: 1.25rem;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .container-page {
+    @apply mx-auto w-full max-w-container px-gutter-mobile md:px-margin;
+  }
+
+  .mono-label {
+    @apply font-label-mono-sm text-label-mono-sm uppercase;
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal[data-revealed='true'] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile readability: supporting copy reads better at 14px than 13px on
+   small phones. Scoped below the 640px breakpoint so desktop is untouched. */
+@media (max-width: 639px) {
+  .text-body-sm {
+    font-size: 14px;
+    line-height: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
